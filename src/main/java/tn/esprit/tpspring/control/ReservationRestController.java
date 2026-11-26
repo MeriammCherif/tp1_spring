@@ -3,10 +3,12 @@ package tn.esprit.tpspring.control;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.tpspring.entity.Reservation;
 import tn.esprit.tpspring.service.interfaces.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Tag(name = "Gestion Reservation")
@@ -54,5 +56,21 @@ public class ReservationRestController {
     public Reservation modifyReservation(@RequestBody Reservation c) {
         Reservation reservation = reservationService.modifyReservation(c);
         return reservation;
+    }
+
+    // http://localhost:8089/autoloc/reservation/rechercher-debut-apres?date=2026-01-01
+    @Operation(description = "Rechercher les reservations dont la date de debut est posterieure a une date donnee")
+    @GetMapping("/rechercher-debut-apres")
+    public List<Reservation> getReservationsDateDebutApres(
+            @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.rechercherDateDebutApres(date);
+    }
+
+    // http://localhost:8089/autoloc/reservation/rechercher-fin-avant?date=2026-12-31
+    @Operation(description = "Rechercher les reservations dont la date de fin est anterieure a une date donnee")
+    @GetMapping("/rechercher-fin-avant")
+    public List<Reservation> getReservationsDateFinAvant(
+            @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.rechercherDateFinAvant(date);
     }
 }

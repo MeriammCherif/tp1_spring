@@ -2,6 +2,7 @@ package tn.esprit.tpspring.service.interfaces;
 
 import tn.esprit.tpspring.entity.Reservation;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservationService {
@@ -15,4 +16,8 @@ public interface IReservationService {
     void removeReservation(Long reservationId);
 
     Reservation modifyReservation(Reservation reservation);
+
+    List<Reservation> rechercherDateDebutApres(LocalDate date);
+
+    List<Reservation> rechercherDateFinAvant(LocalDate date);
 }

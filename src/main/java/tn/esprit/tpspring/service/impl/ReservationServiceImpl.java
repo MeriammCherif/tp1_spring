@@ -8,6 +8,7 @@ import tn.esprit.tpspring.entity.Reservation;
 import tn.esprit.tpspring.repository.ReservationRepository;
 import tn.esprit.tpspring.service.interfaces.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -41,5 +42,15 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public Reservation modifyReservation(Reservation reservation) {
         return reservationRepository.save(reservation);
+    }
+
+    @Override
+    public List<Reservation> rechercherDateDebutApres(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    @Override
+    public List<Reservation> rechercherDateFinAvant(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
     }
 }

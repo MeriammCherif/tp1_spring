@@ -15,4 +15,8 @@ public interface IAgenceService {
     void removeAgence(Long agenceId);
 
     Agence modifyAgence(Agence agence);
+
+    List<Agence> rechercherParVille(String ville);
+
+    List<Agence> rechercherParNomTerminantPar(String suffixe);
 }

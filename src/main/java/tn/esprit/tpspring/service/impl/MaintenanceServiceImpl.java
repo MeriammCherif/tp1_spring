@@ -8,6 +8,7 @@ import tn.esprit.tpspring.entity.Maintenance;
 import tn.esprit.tpspring.repository.MaintenanceRepository;
 import tn.esprit.tpspring.service.interfaces.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -41,5 +42,10 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public Maintenance modifyMaintenance(Maintenance maintenance) {
         return maintenanceRepository.save(maintenance);
+    }
+
+    @Override
+    public List<Maintenance> rechercherDateFinEntre(LocalDate dateDebut, LocalDate dateFin) {
+        return maintenanceRepository.findByDateFinBetween(dateDebut, dateFin);
     }
 }

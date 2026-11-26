@@ -3,10 +3,12 @@ package tn.esprit.tpspring.control;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.tpspring.entity.Maintenance;
 import tn.esprit.tpspring.service.interfaces.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Tag(name = "Gestion Maintenance")
@@ -54,5 +56,14 @@ public class MaintenanceRestController {
     public Maintenance modifyMaintenance(@RequestBody Maintenance c) {
         Maintenance maintenance = maintenanceService.modifyMaintenance(c);
         return maintenance;
+    }
+
+    // http://localhost:8089/autoloc/maintenance/rechercher-fin-entre?dateDebut=2026-01-01&dateFin=2026-12-31
+    @Operation(description = "Rechercher les maintenances dont la date de fin est comprise entre deux dates")
+    @GetMapping("/rechercher-fin-entre")
+    public List<Maintenance> getMaintenancesDateFinEntre(
+            @RequestParam("dateDebut") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam("dateFin") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return maintenanceService.rechercherDateFinEntre(dateDebut, dateFin);
     }
 }

@@ -55,4 +55,18 @@ public class AgenceRestController {
         Agence agence = agenceService.modifyAgence(c);
         return agence;
     }
+
+    // http://localhost:8089/autoloc/agence/rechercher-par-ville/Tunis
+    @Operation(description = "Rechercher les agences situees dans une ville donnee")
+    @GetMapping("/rechercher-par-ville/{ville}")
+    public List<Agence> getAgencesByVille(@PathVariable("ville") String ville) {
+        return agenceService.rechercherParVille(ville);
+    }
+
+    // http://localhost:8089/autoloc/agence/rechercher-nom-termine/Nord
+    @Operation(description = "Rechercher les agences dont le nom se termine par une chaine saisie")
+    @GetMapping("/rechercher-nom-termine/{suffixe}")
+    public List<Agence> getAgencesByNomTerminantPar(@PathVariable("suffixe") String suffixe) {
+        return agenceService.rechercherParNomTerminantPar(suffixe);
+    }
 }

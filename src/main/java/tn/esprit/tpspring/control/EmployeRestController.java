@@ -55,4 +55,19 @@ public class EmployeRestController {
         Employe employe = employeService.modifyEmploye(c);
         return employe;
     }
+
+    // http://localhost:8089/autoloc/employe/desaffecter-employe/8
+    @Operation(description = "Desaffecter un employe de son agence")
+    @PutMapping("/desaffecter-employe/{employe-id}")
+    public Employe desaffecterEmploye(@PathVariable("employe-id") Long idEmploye) {
+        return employeService.desaffecterEmploye(idEmploye);
+    }
+
+    // http://localhost:8089/autoloc/employe/affecter-employe/8/1
+    @Operation(description = "Affecter un employe a une agence")
+    @PutMapping("/affecter-employe/{employe-id}/{agence-id}")
+    public Employe affecterEmploye(@PathVariable("employe-id") Long idEmploye,
+                                   @PathVariable("agence-id") Long idAgence) {
+        return employeService.affecterEmploye(idEmploye, idAgence);
+    }
 }
